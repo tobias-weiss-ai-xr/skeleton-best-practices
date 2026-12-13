@@ -23,7 +23,7 @@ concurrency:
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    runs-on: fleet-runner
     steps:
       - uses: actions/checkout@v4
 
@@ -45,7 +45,7 @@ jobs:
 
   discover:
     if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
+    runs-on: fleet-runner
     permissions:
       contents: write
       pull-requests: write
@@ -66,7 +66,7 @@ jobs:
         run: python3 scripts/fetch/fetch_new_papers.py --months 1 --create-pr
 
   pages:
-    runs-on: ubuntu-latest
+    runs-on: fleet-runner
     needs: validate
     if: github.ref == 'refs/heads/main'
     permissions:
